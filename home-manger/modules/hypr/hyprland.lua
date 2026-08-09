@@ -67,7 +67,7 @@ hl.exec_cmd("wl-paste --watch cliphist store")
 hl.exec_cmd("cliphist wipe")
 hl.exec_cmd("hyprpaper")
 hl.exec_cmd("hyprctl setcursor Adwaita 24")
-  hl.exec_cmd("bash ~/scripts/portal.sh")
+--  hl.exec_cmd("bash ~/scripts/portal.sh")
 end)
 
 -------------------------------
@@ -247,7 +247,7 @@ scroll_factor = 1.01,
 
 follow_mouse = 1,
 
-sensitivity = -0.9, -- -1.0 - 1.0, 0 means no modification.
+sensitivity = -0.6, -- -1.0 - 1.0, 0 means no modification.
 
 touchpad = {
 natural_scroll = false,
@@ -282,7 +282,7 @@ hl.bind(mainMod .. " + code:119", hl.dsp.window.kill())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("noctalia-shell ipc call lockScreen lock"))
 hl.bind(mainMod .. " + HOME",hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("/opt/zen/zen"))
+hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("zen"))
 hl.bind(mainMod .. " + G", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -331,6 +331,7 @@ hl.bind(mainMod .. " + Escape", function()
 
 
 
+
 hl.bind(mainMod .. " + H",     hl.dsp.layout("move -col"))
 hl.bind(mainMod .. " + L",     hl.dsp.layout("move +col"))
 hl.bind(mainMod .. " + J",     hl.dsp.layout("focus down"))
@@ -340,6 +341,16 @@ hl.bind(mainMod .. " + left",  hl.dsp.layout("move -col"))
 hl.bind(mainMod .. " + right", hl.dsp.layout("move +col"))
 hl.bind(mainMod .. " + down",  hl.dsp.layout("focus down"))
 hl.bind(mainMod .. " + up",    hl.dsp.layout("focus up"))
+
+hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
+
+hl.bind(mainMod .. " + SHIFT + H",  hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " + SHIFT + J",    hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + K",  hl.dsp.window.move({ direction = "down" }))
 
 hl.bind(mainMod .. " + CONTROL + H",     hl.dsp.layout("swapcol l"))
 hl.bind(mainMod .. " + CONTROL + L",     hl.dsp.layout("swapcol r"))
@@ -353,9 +364,9 @@ hl.bind(mainMod .. " + period", hl.dsp.layout("expel"))
 hl.bind(mainMod .. " + minus", hl.dsp.layout("colresize -0.1"))
 hl.bind(mainMod .. " + equal", hl.dsp.layout("colresize +0.1"))
 
-hl.bind(mainMod .. " + F",           hl.dsp.layout("fit expand"))
+hl.bind(mainMod .. " + SHIFT + F",           hl.dsp.layout("fit expand"))
 hl.bind(mainMod .. " + CONTROL + F", hl.dsp.layout("fit visible"))
-hl.bind(mainMod .. " + SHIFT + F",   hl.dsp.window.fullscreen({ mode = "maximized" }))
+hl.bind(mainMod .. " + F",   hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind("code:95",                   hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 
 hl.bind(mainMod .. " + U", hl.dsp.focus({ workspace = "e+0" }))

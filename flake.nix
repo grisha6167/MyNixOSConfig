@@ -2,24 +2,27 @@
   description = "A very basic flake";
 
   inputs = {
+
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
     home-manager = {
-		url = "github:nix-community/home-manager";
-		inputs.nixpkgs.follows = "nixpkgs";
+    	url = "github:nix-community/home-manager";
+	    inputs.nixpkgs.follows = "nixpkgs";
     };
 
-	  lazyvim = {
-		  url = "github:pfassina/lazyvim-nix";
-		  inputs.nixpkgs.follows = "nixpkgs";
-	  };
-    niri-flake = {
-      url = "github:sodiboo/niri-flake";
+    lazyvim = {
+	    url = "github:pfassina/lazyvim-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    zen-browser = {
+        url = "github:youwen5/zen-browser-flake";
+        inputs.nixpkgs.follows = "nixpkgs";
+      };
+
   };
 
-  outputs = { nixpkgs, home-manager, ... }@inputs:
+  outputs = { nixpkgs, home-manager, zen-browser, ... }@inputs:
     let 
 		system = "x86_64-linux";
 		user = "iisusa";

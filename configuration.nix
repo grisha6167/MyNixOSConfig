@@ -52,18 +52,18 @@
   # You can disable this if you're only using the Wayland session.
   services.xserver.enable = true;
   hardware.graphics.enable = true;
-#   services.xserver.videoDrivers = [ "nvidia" ];
-#   hardware.nvidia.open = false;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia.open = false;
 
   # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
+  services.displayManager.ly.enable = true;
   services.desktopManager.plasma6.enable = true;
   programs.hyprland.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
-    layout = "us";
-    variant = "";
+    layout = "us, ru";
+    options = "grp:alt_shift_toggle";
   };
 
   # Enable CUPS to print documents.
@@ -118,7 +118,6 @@
     home-manager
     kitty
     alacritty
-    hyprland
     mesa-demos
     git
   ];

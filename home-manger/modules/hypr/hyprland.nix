@@ -1,6 +1,6 @@
 {
   wayland.windowManager.hyprland = {
-    enable = false;
+    enable = true;
     configType = "lua";
     extraConfig = builtins.readFile ./hyprland.lua;
   };
