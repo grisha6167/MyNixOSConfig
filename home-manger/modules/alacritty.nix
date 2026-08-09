@@ -3,9 +3,9 @@
     enable = true;
     settings = {
       env = {
-        "EDITOR" = "nvim"
+        "EDITOR" = "nvim";
+        "SHELL" = "fish";
       };
     };
   };
-
 }

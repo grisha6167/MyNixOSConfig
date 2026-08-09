@@ -22,7 +22,7 @@ scale = 1.5,
 
 -- Set programs that you use
 local terminal = "alacritty"
-local fileManager = "env EDITOR=nvim alacritty -e spf"
+local fileManager = "alacritty -e superfile"
 local menu = "noctalia-shell ipc call launcher toggle"
 --"noctalia-shell ipc call launcher toggle"
 local clipboard = "noctalia-shell ipc call launcher clipboard"
@@ -243,7 +243,7 @@ kb_model = "",
 kb_options = "grp:alt_shift_toggle",
 kb_rules = "",
 
-scroll_factor = 1.01,
+scroll_factor = 1.0,
 
 follow_mouse = 1,
 

@@ -6,7 +6,6 @@
 
   home.sessionVariables = {
     EDITOR = "nvim";
-    fih = "echo goyda";
   };
 
   home.packages = with pkgs; [
@@ -18,6 +17,7 @@
     lazygit
     superfile
     inputs.zen-browser.packages."${system}".default
+    vesktop
   ];
 
   imports = [

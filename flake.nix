@@ -18,11 +18,13 @@
     zen-browser = {
         url = "github:youwen5/zen-browser-flake";
         inputs.nixpkgs.follows = "nixpkgs";
-      };
+    };
+
+    zapret.url = "github:kartavkun/zapret-discord-youtube";
 
   };
 
-  outputs = { nixpkgs, home-manager, zen-browser, ... }@inputs:
+  outputs = { nixpkgs, home-manager, zen-browser, zapret, ... }@inputs:
     let 
 		system = "x86_64-linux";
 		user = "iisusa";
@@ -31,7 +33,7 @@
     in { 
 		nixosConfigurations.${host} = nixpkgs.lib.nixosSystem {
 			inherit system;
-			modules = [ ./configuration.nix ];
+			modules = [ ./modules/configuration.nix zapret.nixosModules.default ./modules/zapret.nix ];
 			};
 
 		homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
