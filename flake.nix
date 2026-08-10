@@ -21,29 +21,28 @@
     };
 
     zapret.url = "github:kartavkun/zapret-discord-youtube";
-
   };
 
   outputs = { nixpkgs, home-manager, zen-browser, zapret, ... }@inputs:
     let 
-		system = "x86_64-linux";
-		user = "iisusa";
-		host = "nixos";
+      system = "x86_64-linux";
+      user = "iisusa";
+      host = "nixos";
     
     in { 
-		nixosConfigurations.${host} = nixpkgs.lib.nixosSystem {
-			inherit system;
-			modules = [ ./modules/configuration.nix zapret.nixosModules.default ./modules/zapret.nix ];
-			};
+      nixosConfigurations.${host} = nixpkgs.lib.nixosSystem {
+        inherit system;
+        modules = [ ./modules/configuration.nix zapret.nixosModules.default ./modules/zapret.nix ];
+        };
 
-		homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
-			pkgs = nixpkgs.legacyPackages.${system};
-			extraSpecialArgs = {
-				inherit inputs;
-			};
-			modules = [
-			./home-manger/home.nix
-			];
-		};
-	};
+      homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.${system};
+        extraSpecialArgs = {
+          inherit inputs;
+        };
+        modules = [
+        ./home-manger/home.nix
+        ];
+      };
+	  };
 }

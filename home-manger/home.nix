@@ -3,6 +3,12 @@
   home.username = "iisusa";
   home.homeDirectory = "/home/iisusa";
   home.stateVersion = "26.11";
+  nixpkgs.config.allowUnfree = true;
+  # home.pointerCursor = {
+  #   enable = true;
+  #   package = pkgs.capitaine-cursors;
+  #   name = "capitaine-dark";
+  # };
 
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -11,13 +17,15 @@
   home.packages = with pkgs; [
     kdePackages.kate
     fastfetch
-    vim
+    hyprpaper
     wofi
     noctalia-shell
     lazygit
     superfile
     inputs.zen-browser.packages."${system}".default
     vesktop
+    lutris
+    btop
   ];
 
   imports = [
@@ -25,6 +33,4 @@
    ./modules
   ];
   programs.home-manager.enable = true;
-  programs.fish.enable = true;
-
 }

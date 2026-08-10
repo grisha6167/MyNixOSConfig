@@ -66,7 +66,7 @@ hl.exec_cmd("noctalia-shell")
 hl.exec_cmd("wl-paste --watch cliphist store")
 hl.exec_cmd("cliphist wipe")
 hl.exec_cmd("hyprpaper")
-hl.exec_cmd("hyprctl setcursor Adwaita 24")
+-- hl.exec_cmd("hyprctl setcursor Adwaita 24")
 --  hl.exec_cmd("bash ~/scripts/portal.sh")
 end)
 
@@ -76,8 +76,7 @@ end)
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+-- hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRSHOT_DIR", "/home/iisusa/hdd/images/Screenshots")
 
 -----------------------
@@ -459,25 +458,26 @@ suppress_event = "maximize",
 
 hl.window_rule({
 -- Fix some dragging issues with XWayland
-name = "fix-xwayland-drags",
-match = {
-class = "^$",
-title = "^$",
-xwayland = true,
-float = true,
-fullscreen = false,
-pin = false,
-},
+  name = "fix-xwayland-drags",
+  match = {
+    class = "^$",
+    title = "^$",
+    xwayland = true,
+    float = true,
+    fullscreen = false,
+    pin = false,
+  },
+  no_focus = true,
+})
 
-no_focus = true,
-})
 hl.window_rule({
-name = "Xdg-desktop-portal-gdk",
-match = {
-class = "xdg-desktop-portal-gtk",
-},
-float = true,
+  name = "Xdg-desktop-portal-gdk",
+  match = {
+    class = "xdg-desktop-portal-gtk",
+  },
+  float = true,
 })
+
 hl.window_rule({
   name = "hyprland-share-picker",
   match = {
@@ -486,6 +486,7 @@ hl.window_rule({
   float = true,
   size = {800, 600}
 })
+
 hl.window_rule({
   name = "flameshot",
   match = {
@@ -493,15 +494,24 @@ hl.window_rule({
   },
   float = true
 })
+
 hl.window_rule({
 name = "move-hyprland-run",
 match = { class = "hyprland-run" },
 move = "20 monitor_h-120",
 float = true,
 })
+
 hl.window_rule({
   match = {
     class = "steam_app_553850"
   },
   confine_pointer = true
+})
+hl.window_rule({
+  match = {
+    class = "steam",
+    title = "Friends List",
+  },
+  float = true
 })

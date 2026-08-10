@@ -13,14 +13,12 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  fileSystems."/home/iisusa/ssd" = {
-    device = "/dev/disk/by-uuid/1b424ad0-b72e-4818-b7cc-4f9b2b45aa0f";
-    fsType = "ext4";
+  nix.gc = {
+    automatic = true;
+    dates = "daily";
+    options = "--delete-older-than 1w";
   };
-  fileSystems."/home/iisusa/hdd" = {
-    device = "/dev/disk/by-uuid/d76d9a8d-e3e4-426e-bbc1-72f68cdfa4e3";
-    fsType = "ext4";
-  };
+
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -60,14 +58,16 @@
 
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
-  services.xserver.enable = true;
   hardware.graphics.enable = true;
-  services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.open = false;
 
-  # Enable the KDE Plasma Desktop Environment.
   services.displayManager.ly.enable = true;
-  services.desktopManager.plasma6.enable = true;
+  services.displayManager.ly.settings = {
+    animation = "colormix";
+    inactivity_cmd = "/sbin/shutdown -a now";
+    inactivity_delay = 300;
+  };
+
   programs.hyprland.enable = true;
   programs.hyprland.withUWSM = true;
   programs.fish.enable = true;
@@ -81,6 +81,10 @@
       pkgs.zstd
     ]; 
   };
+
+  services.desktopManager.plasma6.enable = true;
+  services.xserver.enable = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -133,6 +137,7 @@
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
+  programs.steam.enable = true;
   environment.systemPackages = with pkgs; [
     firefox
     neovim
