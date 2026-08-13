@@ -1,3 +1,6 @@
+let
+  noctaliaMediaDir = "~/nix/home-manager/modules/noctalia/media"; 
+in 
 {
   programs.noctalia = {
     enable = true;
@@ -193,7 +196,7 @@
         };
       };
       shell = {
-        avatar_path = ~/nix/home-manger/modules/noctalia/media/goyda.jpg;
+        avatar_path = "${noctaliaMediaDir}/goyda.jpg";
         corner_radius_scale = 0.55000000819563866;
         lang = "ru";
         password_style = "random";
@@ -211,7 +214,7 @@
           transparency_mode = "soft";
         };
         screenshot = {
-          directory = ~/images/Screenshots;
+          directory = "~/images/Screenshots;";
         };
       };
       theme = {
@@ -224,37 +227,38 @@
         };
       };
       wallpaper = {
-        directory = ~/nix/home-manager/modules/noctalia/media;
-        directory_dark = ~/nix/home-manager/modules/noctalia/media;
-        directory_light = ~/nix/home-manager/modules/noctalia/media;
+        directory = "${noctaliaMediaDir}";
+        directory_dark = "${noctaliaMediaDir}";
+        directory_light = "${noctaliaMediaDir}";
         fill_mode = "stretch";
         per_monitor_directories = true;
         transition = [ "fade" ];
         transition_duration = 500;
-        default.path = ~/nix/home-manager/modules/noctalia/media/DP-1/0.png;
+        default.path = "${noctaliaMediaDir}/DP-1/0.png";
         monitor = {
           DP-1 = {
-            directory = ~/nix/home-manager/modules/noctalia/media/DP-1;
-            directory_dark = ~/nix/home-manager/modules/noctalia/media/DP-1;
-            directory_light = ~/nix/home-manager/modules/noctalia/media/DP-1;
+            directory = "${noctaliaMediaDir}/DP-1";
+            directory_dark = "${noctaliaMediaDir}/DP-1";
+            directory_light = "${noctaliaMediaDir}/DP-1";
           };
           HDMI-A-1 = {
-            directory = ~/nix/home-manager/modules/noctalia/media/HDMI-A-1;
-            directory_dark = ~/nix/home-manager/modules/noctalia/media/HDMI-A-1;
-            directory_light = ~/nix/home-manager/modules/noctalia/media/HDMI-A-1;
+            directory = "${noctaliaMediaDir}/HDMI-A-1";
+            directory_dark = "${noctaliaMediaDir}/HDMI-A-1";
+            directory_light = "${noctaliaMediaDir}/HDMI-A-1";
           };
         };
         monitors = {
-          DP-1.path = ~/nix/home-manager/modules/noctalia/media/DP-1/0.png;
-          HDMI-A-1.path = ~/nix/home-manager/modules/noctalia/media/HDMI-A-1/grid.jpg;
+          DP-1.path = "${noctaliaMediaDir}/DP-1/0.png";
+          HDMI-A-1.path = "${noctaliaMediaDir}/HDMI-A-1/grid.jpg";
         };
       };
       weather = { enabled = false; };
       widget = {
         clock.format = "{:%I:%M}";
-        control-center.custom_image = ~/nix/home-manager/modules/noctalia/media/nixos_logo_icon_.png;
+        control-center.custom_image = "${noctaliaMediaDir}/nixos_logo_icon_.png";
         sysmon.stat = "cpu_temp";
       };
     };
   };
 }
+

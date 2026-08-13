@@ -4,7 +4,6 @@
     settings = {
       env = {
         "EDITOR" = "nvim";
-        # "SHELL" = "fish";
       };
       keyboard = {
         bindings = [

@@ -28,6 +28,7 @@
 
   imports = [
     inputs.lazyvim.homeManagerModules.default
+    inputs.noctalia.homeModules.default
    ./modules
   ];
   programs.home-manager.enable = true;
