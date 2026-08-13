@@ -4,11 +4,6 @@
   home.homeDirectory = "/home/iisusa";
   home.stateVersion = "26.11";
   nixpkgs.config.allowUnfree = true;
-  # home.pointerCursor = {
-  #   enable = true;
-  #   package = pkgs.capitaine-cursors;
-  #   name = "capitaine-dark";
-  # };
 
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -19,13 +14,16 @@
     fastfetch
     hyprpaper
     wofi
-    noctalia-shell
     lazygit
-    superfile
     inputs.zen-browser.packages."${system}".default
+    inputs.superfile.packages.${system}.default
+    inputs.noctalia.packages.${system}.default
     vesktop
     lutris
     btop
+    hyprshot
+    qbittorrent
+    gparted
   ];
 
   imports = [
@@ -33,4 +31,5 @@
    ./modules
   ];
   programs.home-manager.enable = true;
+
 }

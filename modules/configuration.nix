@@ -9,6 +9,7 @@
     [
       ./hardware-configuration.nix
       ./drives.nix
+      ./fhs-run.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -35,8 +36,6 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   networking.networkmanager.enable = true;
-  services.power-profiles-daemon.enable = true;
-  services.upower.enable = true;
 
   # Set your time zone.
   time.timeZone = "Asia/Novokuznetsk";
@@ -58,59 +57,68 @@
 
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
+
+  programs = {
+    hyprland.enable = true;
+    hyprland.withUWSM = true;
+    fish.enable = true;
+    xwayland.enable = true;
+    steam.enable = true;
+    steam.extraCompatPackages = [ pkgs.proton-ge-bin ];
+    appimage = {
+      enable = true;
+      binfmt = true;
+      package = pkgs.appimage-run.override 
+      {
+        extraPkgs = pkgs: 
+        [
+          pkgs.libepoxy
+          pkgs.zstd
+        ]; 
+      };
+    };
+  };
+
   hardware.graphics.enable = true;
   hardware.nvidia.open = false;
-
-  services.displayManager.ly.enable = true;
-  services.displayManager.ly.settings = {
-    animation = "colormix";
-    inactivity_cmd = "/sbin/shutdown -a now";
-    inactivity_delay = 300;
-  };
-
-  programs.hyprland.enable = true;
-  programs.hyprland.withUWSM = true;
-  programs.fish.enable = true;
-  programs.appimage.enable = true;
-  programs.appimage.binfmt = true;
-  programs.appimage.package = pkgs.appimage-run.override 
-  {
-    extraPkgs = pkgs: 
-    [
-      pkgs.libepoxy
-      pkgs.zstd
-    ]; 
-  };
-
-  services.desktopManager.plasma6.enable = true;
-  services.xserver.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
 
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us, ru";
-    options = "grp:alt_shift_toggle";
+  services = {
+    input-remapper.enable = true;
+    power-profiles-daemon.enable = true;
+    upower.enable = true;
+    displayManager.ly.enable = true;
+    displayManager.ly.settings = {
+      animation = "colormix";
+      inactivity_cmd = "/sbin/shutdown -a now";
+      inactivity_delay = 300;
+    };
+    desktopManager.plasma6.enable = true;
+    xserver = {
+      enable = true;
+      xkb = {
+        layout = "us, ru";
+        options = "grp:alt_shift_toggle";
+      };
+    };
+
+    # Enable CUPS to print documents.
+    printing.enable = true;
+
+    # Enable sound with pipewire.
+    pulseaudio.enable = false;
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
   };
-
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
   security.rtkit.enable = true;
-  services.pipewire = {
+  security.polkit = {
     enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    #media-session.enable = true;
+    enablePkexecWrapper = true;
   };
-
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
@@ -127,24 +135,22 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  fonts.packages = with pkgs; [ 
-    nerd-fonts.noto
-  ];
-  
-  fonts.fontconfig.defaultFonts.sansSerif = [ "NotoSans Nerd Font" ];
-  fonts.fontconfig.defaultFonts.monospace = [ "NotoSansM Nerd Font" ];
+  fonts = {
+    packages = with pkgs; [ nerd-fonts.noto ];
+    fontconfig.defaultFonts.sansSerif = [ "NotoSans Nerd Font" ];
+    fontconfig.defaultFonts.monospace = [ "NotoSansM Nerd Font" ];
+  };
 
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
-  programs.steam.enable = true;
+  environment.shells = with pkgs; [ fish bash zsh ];
   environment.systemPackages = with pkgs; [
     firefox
     neovim
     toybox
     wget
     home-manager
-    kitty
     alacritty
     mesa-demos
     git

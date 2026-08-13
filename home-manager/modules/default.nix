@@ -2,7 +2,7 @@
   imports = [
     ./hypr/hyprland.nix
     ./lazyvim.nix
-    # ./noctalia.nix
+    # ./noctalia
   	./alacritty.nix
     ./git.nix
     ./fish.nix

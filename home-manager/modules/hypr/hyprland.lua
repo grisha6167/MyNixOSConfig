@@ -23,20 +23,20 @@ scale = 1.5,
 -- Set programs that you use
 local terminal = "alacritty"
 local fileManager = "alacritty -e superfile"
-local menu = "noctalia-shell ipc call launcher toggle"
---"noctalia-shell ipc call launcher toggle"
-local clipboard = "noctalia-shell ipc call launcher clipboard"
+local menu = "noctalia msg panel-toggle launcher"
+local emergencyMenu = "wofi --show drun"
+local clipboard = "noctalia msg panel-toggle clipboard"
 
-local wallpaper0 = 'hyprctl hyprpaper wallpaper "DP-1, /home/iisusa/wallpapers/0.png, fill"'
-local wallpaper9 = 'hyprctl hyprpaper wallpaper "DP-1, /home/iisusa/wallpapers/9.png, fill"'
-local wallpaper8 = 'hyprctl hyprpaper wallpaper "DP-1, /home/iisusa/wallpapers/8.png, fill"'
-local wallpaper7 = 'hyprctl hyprpaper wallpaper "DP-1, /home/iisusa/wallpapers/7.png, fill"'
-local wallpaper6 = 'hyprctl hyprpaper wallpaper "DP-1, /home/iisusa/wallpapers/6.png, fill"'
-local wallpaper5 = 'hyprctl hyprpaper wallpaper "DP-1, /home/iisusa/wallpapers/5.png, fill"'
-local wallpaper4 = 'hyprctl hyprpaper wallpaper "DP-1, /home/iisusa/wallpapers/4.png, fill"'
-local wallpaper3 = 'hyprctl hyprpaper wallpaper "DP-1, /home/iisusa/wallpapers/3.png, fill"'
-local wallpaper2 = 'hyprctl hyprpaper wallpaper "DP-1, /home/iisusa/wallpapers/2.png, fill"'
-local wallpaper1 = 'hyprctl hyprpaper wallpaper "DP-1, /home/iisusa/wallpapers/1.png, fill"'
+local wallpaper0 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/0.png'
+local wallpaper9 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/9.png'
+local wallpaper8 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/8.png'
+local wallpaper7 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/7.png'
+local wallpaper6 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/6.png'
+local wallpaper5 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/5.png'
+local wallpaper4 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/4.png'
+local wallpaper3 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/3.png'
+local wallpaper2 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/2.png'
+local wallpaper1 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/1.png'
 
 local KP_1 = " + code:87"
 local KP_2 = " + code:88"
@@ -61,12 +61,10 @@ local KP_MINUS = " + code:82"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
-hl.exec_cmd("systemctl --user start hyprpolkitagent")
-hl.exec_cmd("noctalia-shell")
+hl.exec_cmd("noctalia")
 hl.exec_cmd("wl-paste --watch cliphist store")
 hl.exec_cmd("cliphist wipe")
 hl.exec_cmd("hyprpaper")
--- hl.exec_cmd("hyprctl setcursor Adwaita 24")
 --  hl.exec_cmd("bash ~/scripts/portal.sh")
 end)
 
@@ -76,7 +74,6 @@ end)
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
--- hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRSHOT_DIR", "/home/iisusa/hdd/images/Screenshots")
 
 -----------------------
@@ -104,8 +101,8 @@ hl.env("HYPRSHOT_DIR", "/home/iisusa/hdd/images/Screenshots")
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
 general = {
-gaps_in = 3,
-gaps_out = { top = 1, left = 4, right = 4, bottom = 4 },
+gaps_in = 2,
+gaps_out = { top = 9, left = 4, right = r, bottom = 4 },
 
 border_size = 2,
 
@@ -124,7 +121,7 @@ layout = "scrolling",
 },
 
 decoration = {
-rounding = 4,
+rounding = 2,
 rounding_power = 2,
 
 -- Change transparency of focused and unfocused windows
@@ -278,16 +275,16 @@ hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + code:119", hl.dsp.window.kill())
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("noctalia-shell ipc call lockScreen lock"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("noctalia ipc call lockScreen lock"))
 hl.bind(mainMod .. " + HOME",hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("zen"))
 hl.bind(mainMod .. " + G", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. "+ SHIFT + R", hl.dsp.exec_cmd(emergencyMenu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 -- hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 -- hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
-hl.bind(mainMod .. " + code:49", hl.dsp.exec_cmd("~/scripts/mute-micro.sh"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(clipboard))
 hl.bind(mainMod .. " + Escape", function()
                  hl.timer(function()
@@ -386,7 +383,7 @@ hl.bind(mainMod .. KP_2, hl.dsp.exec_cmd(wallpaper2))
 hl.bind(mainMod .. KP_1, hl.dsp.exec_cmd(wallpaper1))
 
 --screenshot
-hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd("flameshot gui"))
+hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd("hyprshot -m region"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -437,6 +434,8 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+
+hl.bind(mainMod .. " + code:49",hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true, repeating = true })
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----

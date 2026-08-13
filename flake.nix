@@ -2,7 +2,6 @@
   description = "A very basic flake";
 
   inputs = {
-
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
     home-manager = {
@@ -16,14 +15,24 @@
     };
 
     zen-browser = {
-        url = "github:youwen5/zen-browser-flake";
-        inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:youwen5/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     zapret.url = "github:kartavkun/zapret-discord-youtube";
+
+    superfile = {
+      url = "github:yorukot/superfile";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, zen-browser, zapret, ... }@inputs:
+  outputs = { nixpkgs, home-manager, zen-browser, zapret, superfile, noctalia, ... }@inputs:
     let 
       system = "x86_64-linux";
       user = "iisusa";
@@ -41,7 +50,7 @@
           inherit inputs;
         };
         modules = [
-        ./home-manger/home.nix
+        ./home-manager/home.nix
         ];
       };
 	  };
