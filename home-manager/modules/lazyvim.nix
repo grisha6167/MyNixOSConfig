@@ -8,9 +8,12 @@
         enable = true;
         installDependencies = true;
       };
-
     };
-
+    config  = {
+      keymaps = ''
+        vim.keymap.set("n", "<A-v>", "<C-v>", { desc = "Visual Block Mode" })
+      '';
+    };
     extraPackages = with pkgs; [
       alejandra
       nixd

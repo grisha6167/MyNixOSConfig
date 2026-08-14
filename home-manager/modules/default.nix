@@ -1,6 +1,6 @@
 {
   imports = [
-    ./hypr/hyprland.nix
+    ./hypr
     ./lazyvim.nix
     ./noctalia
   	./alacritty.nix

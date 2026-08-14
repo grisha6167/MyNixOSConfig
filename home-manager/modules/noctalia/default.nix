@@ -17,7 +17,7 @@ in
         capsule_radius = 5;
         center = [ "workspaces" "active_window" ];
         concave_edge_corners = false;
-        end = [ "group:g1" "keyboard_layout" "clock" "notifications" ];
+        end = [ "volume" "input_volume" "keyboard_layout" "clock" "notifications" ];
         margin_ends = 0;
         radius = 10;
         radius_top_left = 0;
@@ -28,25 +28,13 @@ in
         start = [ "control-center" "session" "sysmon" "wallpaper" ];
         thickness = 35;
         widget_spacing = 4;
-
-        capsule_group = {
-          accordion = false;
-          accordion_direction = "end";
-          enabled = true;
-          fill = "surface_variant";
-          id = "g1";
-          members = [ "volume" "input_volume" ];
-          opacity = 0.0;
-          padding = 3.0;
-          radius = 5.0;
-        };
       };
       control_center = {
         hidden_tabs = [ "monitor" "power" "network" "bluetooth" "weather" ];
         shortcuts = [
           { type = "caffeine"; }
           { type = "notification"; }
-          { type = "weather"; }
+          # { type = "weather"; }
           { type = "session"; }
         ];
       };
