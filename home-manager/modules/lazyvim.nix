@@ -8,6 +8,10 @@
         enable = true;
         installDependencies = true;
       };
+      lang.python = {
+        enable = true;
+        installDependencies = true;
+      };
     };
     config  = {
       keymaps = ''

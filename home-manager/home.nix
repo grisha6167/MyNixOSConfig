@@ -11,19 +11,20 @@
 
   home.packages = with pkgs; [
     kdePackages.kate
+    kdePackages.kolourpaint
     fastfetch
-    hyprpaper
     wofi
     lazygit
-    inputs.zen-browser.packages."${system}".default
-    inputs.superfile.packages.${system}.default
-    inputs.noctalia.packages.${system}.default
+    inputs.zen-browser.packages.${system}.default
     vesktop
     lutris
     btop
-    hyprshot
     qbittorrent
     gparted
+    unityhub
+    vscodium-fhs
+    nsxiv
+    python3
   ];
 
   imports = [
@@ -32,5 +33,4 @@
    ./modules
   ];
   programs.home-manager.enable = true;
-
 }

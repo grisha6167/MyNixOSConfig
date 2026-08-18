@@ -8,16 +8,18 @@ local menu = "noctalia msg panel-toggle launcher"
 local emergencyMenu = "wofi --show drun"
 local clipboard = "noctalia msg panel-toggle clipboard"
 
-local wallpaper0 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/0.png'
-local wallpaper9 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/9.png'
-local wallpaper8 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/8.png'
-local wallpaper7 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/7.png'
-local wallpaper6 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/6.png'
-local wallpaper5 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/5.png'
-local wallpaper4 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/4.png'
-local wallpaper3 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/3.png'
-local wallpaper2 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/2.png'
-local wallpaper1 = 'noctalia msg wallpaper-set DP-1 ~/nix/home-manager/modules/noctalia/media/DP-1/1.png'
+local wallpaperDir = "~/wallpapers/DP-1"
+
+local wallpaper0 = string.format('noctalia msg wallpaper-set DP-1 %s/0.png', wallpaperDir)
+local wallpaper9 = string.format('noctalia msg wallpaper-set DP-1 %s/9.png', wallpaperDir)
+local wallpaper8 = string.format('noctalia msg wallpaper-set DP-1 %s/8.png', wallpaperDir)
+local wallpaper7 = string.format('noctalia msg wallpaper-set DP-1 %s/7.png', wallpaperDir)
+local wallpaper6 = string.format('noctalia msg wallpaper-set DP-1 %s/6.png', wallpaperDir)
+local wallpaper5 = string.format('noctalia msg wallpaper-set DP-1 %s/5.png', wallpaperDir)
+local wallpaper4 = string.format('noctalia msg wallpaper-set DP-1 %s/4.png', wallpaperDir)
+local wallpaper3 = string.format('noctalia msg wallpaper-set DP-1 %s/3.png', wallpaperDir)
+local wallpaper2 = string.format('noctalia msg wallpaper-set DP-1 %s/2.png', wallpaperDir)
+local wallpaper1 = string.format('noctalia msg wallpaper-set DP-1 %s/1.png', wallpaperDir)
 
 local KP_1 = " + code:87"
 local KP_2 = " + code:88"
@@ -93,7 +95,7 @@ hl.bind(mainMod .. " + F",           hl.dsp.window.fullscreen({ mode = "maximize
 hl.bind(           "code:95",        hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mainMod .. " + G",           hl.dsp.window.float({ action = "toggle" }))
 
-hl.bind(mainMod .. " + U",         hl.dsp.focus({ workspace = "e+0" }))
+hl.bind(mainMod .. " + U",         hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + I",         hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + SHIFT + U", hl.dsp.window.move({ workspace = "e+1" }))
 hl.bind(mainMod .. " + SHIFT + I", hl.dsp.window.move({ workspace = "e-1" }))

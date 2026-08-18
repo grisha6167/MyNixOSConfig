@@ -8,7 +8,6 @@
   imports =
     [
       ./hardware-configuration.nix
-      ./drives.nix
       ./fhs-run.nix
     ];
 
@@ -63,8 +62,11 @@
     hyprland.withUWSM = true;
     fish.enable = true;
     xwayland.enable = true;
-    steam.enable = true;
-    steam.extraCompatPackages = [ pkgs.proton-ge-bin ];
+    steam = {
+      enable = true;
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
+      # fontPackages = with pkgs; [ nerd-fonts.noto ];
+    };
     appimage = {
       enable = true;
       binfmt = true;

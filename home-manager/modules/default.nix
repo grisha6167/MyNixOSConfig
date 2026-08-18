@@ -6,5 +6,6 @@
   	./alacritty.nix
     ./git.nix
     ./fish.nix
+    ./superfile.nix
   ];
 }

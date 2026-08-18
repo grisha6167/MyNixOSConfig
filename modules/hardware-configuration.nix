@@ -34,6 +34,16 @@
     { device = "/dev/disk/by-uuid/a89373f3-0edd-45d2-9335-60cfb82304b7";
       fsType = "btrfs";
     };
+  
+  fileSystems."/home/iisusa/ssd" = 
+    { device = "/dev/disk/by-uuid/1b424ad0-b72e-4818-b7cc-4f9b2b45aa0f";
+      fsType = "ext4";
+    };
+
+  fileSystems."/home/iisusa/hdd" = 
+    { device = "/dev/disk/by-uuid/d76d9a8d-e3e4-426e-bbc1-72f68cdfa4e3";
+      fsType = "ext4";
+    };
 
   swapDevices =
     [ { device = "/dev/disk/by-uuid/aa9ebc38-c6ab-4b55-8eaa-ae966f3659fb"; }

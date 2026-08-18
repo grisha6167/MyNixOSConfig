@@ -1,17 +1,14 @@
-{...}: 
 {
   services.zapret-discord-youtube = {
     enable = true;
 
-    configName = "general (FAKE_TLS_AUTO_ALT3)";
+    configName = "general(ALT10)";
 
     gameFilter = "null";
 
-    listGeneral = [
-      "github.com"
-      "steamcommunity.com"
-      "steampowered.com"
-      "web.telegram.org"
-    ];
+    # listExclude = [
+    # 	"store.steampowered.com"
+    #   "steamcommunity.com"
+    # ];
   };
 }

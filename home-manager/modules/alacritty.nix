@@ -9,12 +9,12 @@
         bindings = [
           {
             key = "C";
-            mods = "Control";
+            mods = "Alt";
             action = "Copy";
           }
           {
             key = "V";
-            mods = "Control";
+            mods = "Alt";
             action = "Paste";
           }
         ];

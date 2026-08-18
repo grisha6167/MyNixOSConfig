@@ -45,15 +45,6 @@ hl.window_rule({
 
 
 hl.window_rule({
-  name = "flameshot",
-  match = {
-    class = "flameshot"
-  },
-  float = true
-})
-
-
-hl.window_rule({
 name = "move-hyprland-run",
 match = { class = "hyprland-run" },
 move = "20 monitor_h-120",
@@ -66,21 +57,4 @@ hl.window_rule({
     class = "steam_app_553850"
   },
   confine_pointer = true
-})
-
-
-hl.window_rule({
-  match = {
-    class = "steam",
-    initial_title = "Steam"
-  },
-  float = false
-})
-
-
-hl.window_rule({
-  match = {
-    initial_class = "steam"
-  },
-  float = true
 })
