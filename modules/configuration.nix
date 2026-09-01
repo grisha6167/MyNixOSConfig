@@ -9,6 +9,8 @@
     [
       ./hardware-configuration.nix
       ./fhs-run.nix
+      # ./hyprland-suspend.nix
+      # ./hyprland-resume.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -16,7 +18,7 @@
   nix.gc = {
     automatic = true;
     dates = "daily";
-    options = "--delete-older-than 1w";
+    options = "--delete-older-than 7d";
   };
 
 
@@ -65,7 +67,7 @@
     steam = {
       enable = true;
       extraCompatPackages = [ pkgs.proton-ge-bin ];
-      # fontPackages = with pkgs; [ nerd-fonts.noto ];
+      fontPackages = with pkgs; [ nerd-fonts.noto ];
     };
     appimage = {
       enable = true;
@@ -82,7 +84,11 @@
   };
 
   hardware.graphics.enable = true;
-  hardware.nvidia.open = false;
+  hardware.nvidia = {
+    open = false;
+    modesetting.enable = true;
+    powerManagement.enable = true;
+  };
   services.xserver.videoDrivers = [ "nvidia" ];
 
   services = {
@@ -92,7 +98,7 @@
     displayManager.ly.enable = true;
     displayManager.ly.settings = {
       animation = "colormix";
-      inactivity_cmd = "/sbin/shutdown -a now";
+      inactivity_cmd = "systemctl poweroff";
       inactivity_delay = 300;
     };
     desktopManager.plasma6.enable = true;
@@ -149,13 +155,10 @@
   environment.shells = with pkgs; [ fish bash zsh ];
   environment.systemPackages = with pkgs; [
     firefox
-    neovim
     toybox
     wget
     home-manager
-    alacritty
     mesa-demos
-    git
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

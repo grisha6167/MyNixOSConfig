@@ -41,7 +41,7 @@
     in { 
       nixosConfigurations.${host} = nixpkgs.lib.nixosSystem {
         inherit system;
-        modules = [ ./modules/configuration.nix zapret.nixosModules.default ./modules/zapret.nix ];
+        modules = [ ./modules/configuration.nix zapret.nixosModules.withTestTools ./modules/zapret.nix ];
         };
 
       homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {

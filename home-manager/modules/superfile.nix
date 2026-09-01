@@ -191,9 +191,12 @@
 
 
       open_with = {
-        txt = "ark";
+        txt = "kate";
+        nix = "kate";
         jpg = "nsxiv";
         png = "nsxiv";
+        pdf = "firefox";
+        cs = "code";
       };
     };
 
@@ -252,7 +255,7 @@
 
 #-- Other Actions
       change_panel_mode = ["v" ""];
-      copy_path = ["c" ""];
+      copy_path = ["C" ""];
       copy_present_working_directory = ["ctrl+c" ""];
       open_command_line = [":" ""];
       open_help_menu = ["?" ""];

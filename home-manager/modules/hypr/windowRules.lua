@@ -37,7 +37,7 @@ hl.window_rule({
 hl.window_rule({
   name = "hyprland-share-picker",
   match = {
-    class = "hyprland-share-picker"
+    title = "Select what to share"
   },
   float = true,
   size = {800, 600}

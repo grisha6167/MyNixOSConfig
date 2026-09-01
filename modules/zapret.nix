@@ -2,7 +2,7 @@
   services.zapret-discord-youtube = {
     enable = true;
 
-    configName = "general(ALT10)";
+    configName = "general(ALT)";
 
     gameFilter = "null";
 

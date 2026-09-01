@@ -22,9 +22,15 @@
     qbittorrent
     gparted
     unityhub
-    vscodium-fhs
+    vscode-fhs
     nsxiv
     python3
+    krita
+    dotnet-sdk
+    yt-dlp
+    ffmpeg
+    vlc
+    libreoffice
   ];
 
   imports = [
