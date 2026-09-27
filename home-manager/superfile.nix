@@ -26,7 +26,7 @@
       }
     ];
     settings = {
- ###############################################################################
+###############################################################################
 #                                   Defaults                                  #
 ###############################################################################
 
@@ -187,14 +187,14 @@
 #
 #-- Zoxide Support - Smart directory navigation!
 # Requires: zoxide
-      zoxide_support = false;
+      zoxide_support = true;
 
 
       open_with = {
         txt = "kate";
         nix = "kate";
-        jpg = "nsxiv";
-        png = "nsxiv";
+        jpg = "gwenview";
+        png = "gwenview";
         pdf = "firefox";
         cs = "code";
       };
@@ -255,7 +255,7 @@
 
 #-- Other Actions
       change_panel_mode = ["v" ""];
-      copy_path = ["C" ""];
+      copy_path = ["c" ""];
       copy_present_working_directory = ["ctrl+c" ""];
       open_command_line = [":" ""];
       open_help_menu = ["?" ""];

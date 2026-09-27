@@ -39,7 +39,7 @@ local mainMod = "SUPER"
 ----------APPS----------
 hl.bind(mainMod .. " + RETURN",   hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E",        hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + Q",        hl.dsp.exec_cmd("zen"))
+hl.bind(mainMod .. " + Q",        hl.dsp.exec_cmd("zen-beta"))
 
 ----------ACTIONS----------
 hl.bind(mainMod .. " + R",        hl.dsp.exec_cmd(menu))

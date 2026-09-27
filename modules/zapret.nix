@@ -4,11 +4,13 @@
 
     configName = "general(ALT)";
 
-    gameFilter = "null";
+    gameFilter = "all";
 
     # listExclude = [
     # 	"store.steampowered.com"
     #   "steamcommunity.com"
     # ];
+    listGeneral = [ "nprotect.com" ];
+    ipsetAll = [ "13.125.177.138" ];
   };
 }

@@ -15,8 +15,7 @@
     };
 
     zen-browser = {
-      url = "github:youwen5/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:0xc000022070/zen-browser-flake";
     };
 
     zapret.url = "github:kartavkun/zapret-discord-youtube";
@@ -27,12 +26,10 @@
     };
 
     noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/noctalia/cachix";
     };
   };
-
-  outputs = { nixpkgs, home-manager, zen-browser, zapret, superfile, noctalia, ... }@inputs:
+  outputs = { nixpkgs, home-manager, zapret, ... }@inputs:
     let 
       system = "x86_64-linux";
       user = "iisusa";
@@ -41,7 +38,7 @@
     in { 
       nixosConfigurations.${host} = nixpkgs.lib.nixosSystem {
         inherit system;
-        modules = [ ./modules/configuration.nix zapret.nixosModules.withTestTools ./modules/zapret.nix ];
+        modules = [ ./configuration.nix zapret.nixosModules.withTestTools ./modules/zapret.nix ];
         };
 
       homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
@@ -50,7 +47,7 @@
           inherit inputs;
         };
         modules = [
-        ./home-manager/home.nix
+        ./home.nix
         ];
       };
 	  };

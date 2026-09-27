@@ -201,7 +201,7 @@
           transparency_mode = "soft";
         };
         screenshot = {
-          directory = "~/images/Screenshots;";
+          directory = "~/images/Screenshots";
         };
         session.actions = [
           {

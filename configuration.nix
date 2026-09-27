@@ -7,10 +7,8 @@
 {
   imports =
     [
-      ./hardware-configuration.nix
-      ./fhs-run.nix
-      # ./hyprland-suspend.nix
-      # ./hyprland-resume.nix
+      ./modules/hardware-configuration.nix
+      ./modules/fhs-run.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -89,7 +87,6 @@
     modesetting.enable = true;
     powerManagement.enable = true;
   };
-  services.xserver.videoDrivers = [ "nvidia" ];
 
   services = {
     input-remapper.enable = true;
@@ -103,6 +100,7 @@
     };
     desktopManager.plasma6.enable = true;
     xserver = {
+      videoDrivers = [ "nvidia" ];
       enable = true;
       xkb = {
         layout = "us, ru";
@@ -159,6 +157,8 @@
     wget
     home-manager
     mesa-demos
+    networkmanager
+    ((pkgs.ffmpeg-full.override { withUnfree = true; }).overrideAttrs (_: { doCheck = false; }))
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
