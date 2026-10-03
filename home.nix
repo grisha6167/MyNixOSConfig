@@ -20,12 +20,11 @@
     lutris
     btop
     qbittorrent
-    gparted
     unityhub
     vscode-fhs
     python3
     krita
-    dotnet-sdk
+    dotnet-sdk_10
     yt-dlp
     wl-clipboard
     vlc

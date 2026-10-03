@@ -30,13 +30,21 @@
           enable = true;
           installDependencies = true;
           config = ''
+            vim.g.autoformat = false
+
             return {
-                "seblyng/roslyn.nvim",
-                ---@module 'roslyn.config'
-                ---@type RoslynNvimConfig
-                opts = {
-                    -- your configuration comes here; leave empty for default settings
-                },
+              "seblyng/roslyn.nvim",
+
+              opts = {},
+
+              config = function()
+                vim.lsp.config("roslyn", {
+                  cmd = {
+                    "Microsoft.CodeAnalysis.LanguageServer",
+                    "--stdio",
+                  },
+                })
+              end,
             }
           '';
         };
@@ -47,6 +55,8 @@
       nixd
       statix
       pyright
+      roslyn
+      roslyn-ls
     ];
   };
 }
