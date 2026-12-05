@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, pkgs, lib,... }:
 
 {
   imports =
@@ -19,6 +19,26 @@
     options = "--delete-older-than 7d";
   };
 
+  nix.settings = {
+    trusted-users = [
+      "root"
+      "iisusa"
+    ];
+    substituters = [
+      "https://nix-cache.ru?priority=1"
+      "https://mirrors.cernet.edu.cn/nix-channels/store?priority=2"
+      # "https://nix-community.cachix.org?priority=3"
+    ];
+    extra-substituters = [ 
+      "https://noctalia.cachix.org" 
+      "https://nix-cache.ru/nix-community/" 
+    ];
+    extra-trusted-public-keys = [ 
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" 
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    ];
+  };
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -58,6 +78,7 @@
   # You can disable this if you're only using the Wayland session.
 
   programs = {
+    solaar.enable = true;
     hyprland.enable = true;
     hyprland.withUWSM = true;
     fish.enable = true;
@@ -81,14 +102,11 @@
     };
   };
 
+  hardware.logitech.wireless.enable = true;
   hardware.graphics.enable = true;
-  hardware.nvidia = {
-    open = false;
-    modesetting.enable = true;
-    powerManagement.enable = true;
-  };
 
   services = {
+    flatpak.enable = true;
     input-remapper.enable = true;
     power-profiles-daemon.enable = true;
     upower.enable = true;
@@ -100,7 +118,7 @@
     };
     desktopManager.plasma6.enable = true;
     xserver = {
-      videoDrivers = [ "nvidia" ];
+      videoDrivers = [ "amdgpu" ];
       enable = true;
       xkb = {
         layout = "us, ru";
@@ -142,7 +160,7 @@
   nixpkgs.config.allowUnfree = true;
 
   fonts = {
-    packages = with pkgs; [ nerd-fonts.noto ];
+    packages = with pkgs; [ nerd-fonts.noto corefonts ];
     fontconfig.defaultFonts.sansSerif = [ "NotoSans Nerd Font" ];
     fontconfig.defaultFonts.monospace = [ "NotoSansM Nerd Font" ];
   };
@@ -158,7 +176,7 @@
     home-manager
     mesa-demos
     networkmanager
-    ((pkgs.ffmpeg-full.override { withUnfree = true; }).overrideAttrs (_: { doCheck = false; }))
+    ffmpeg
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

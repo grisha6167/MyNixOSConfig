@@ -5,6 +5,7 @@
       env = {
         "EDITOR" = "nvim";
       };
+
       keyboard = {
         bindings = [
           {

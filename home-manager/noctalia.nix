@@ -16,7 +16,7 @@
         capsule_radius = 5;
         center = [ "workspaces" "active_window" ];
         concave_edge_corners = false;
-        end = [ "volume" "input_volume" "keyboard_layout" "clock" "notifications" ];
+        end = [ "widget" "input_volume" "volume" "keyboard_layout" "clock" "notifications" ];
         margin_ends = 0;
         radius = 10;
         radius_top_left = 0;
@@ -269,9 +269,13 @@
         sysmon.stat = "cpu_temp";
         tray.drawer = true;
         control-center.glyph = "snowflake";
+        widget.type = "vavadik/headsetcontrol:widget";
       };
-      
+      plugins = {
+        enabled = [ "vavadik/headsetcontrol" ];
+      };
+      osd.kinds.media = false;
+
     };
   };
 }
-

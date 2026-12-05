@@ -10,8 +10,10 @@
   };
 
   home.packages = with pkgs; [
+    sqlitebrowser
     kdePackages.kate
     kdePackages.kolourpaint
+    mono
     fastfetch
     wofi
     lazygit
@@ -21,7 +23,7 @@
     btop
     qbittorrent
     unityhub
-    vscode-fhs
+    # vscode-fhs
     python3
     krita
     dotnet-sdk_10
@@ -29,11 +31,16 @@
     wl-clipboard
     vlc
     libreoffice
+    headsetcontrol
+    mc
+    radmin-vpn-linux
+    inputs.hiddify.packages.${system}.default
   ];
 
   imports = [
     inputs.lazyvim.homeManagerModules.default
     inputs.noctalia.homeModules.default
+    inputs.nixvim.homeModules.nixvim
     ./home-manager
   ];
 

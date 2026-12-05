@@ -1,7 +1,7 @@
 { pkgs, ... }: 
 {
   programs.lazyvim = {
-    enable = true;
+    enable = false;
     installCoreDependencies = true;
     extras = {
       lang = {

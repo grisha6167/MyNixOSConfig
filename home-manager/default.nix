@@ -2,10 +2,11 @@
   imports = [
     ./hypr
     ./lazyvim.nix
-    ./noctalia
+    ./noctalia.nix
   	./alacritty.nix
     ./git.nix
     ./fish.nix
     ./superfile.nix
+    ./nixvim
   ];
 }

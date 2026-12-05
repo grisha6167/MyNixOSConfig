@@ -47,7 +47,7 @@ hl.bind(mainMod .. "+ SHIFT + R", hl.dsp.exec_cmd(emergencyMenu))
 hl.bind(mainMod .. " + V",        hl.dsp.exec_cmd(clipboard))
 hl.bind(mainMod .. " + C",        hl.dsp.window.close())
 hl.bind(mainMod .. " + code:119", hl.dsp.window.kill())
-hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 hl.bind(mainMod .. " + M",        hl.dsp.exec_cmd("noctalia msg session lock"))
 hl.bind(mainMod .. " + HOME",     hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + Escape",   function()
@@ -158,5 +158,3 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tru
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
 hl.bind(mainMod .. " + code:49",hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true, repeating = true })
-
-
