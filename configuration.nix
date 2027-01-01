@@ -128,6 +128,7 @@
 
     # Enable CUPS to print documents.
     printing.enable = true;
+    printing.drivers = with pkgs; [ pantum-driver ];
 
     # Enable sound with pipewire.
     pulseaudio.enable = false;
@@ -177,6 +178,7 @@
     mesa-demos
     networkmanager
     ffmpeg
+    git
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

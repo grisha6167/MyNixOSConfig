@@ -50,3 +50,10 @@ match = { class = "hyprland-run" },
 move = "20 monitor_h-120",
 float = true,
 })
+
+hl.window_rule({
+  match = {
+    class = "steam_app_553850"
+  },
+  confine_pointer = true
+})

@@ -10,6 +10,8 @@
   };
 
   home.packages = with pkgs; [
+    system-config-printer
+    satisfactorymodmanager
     sqlitebrowser
     kdePackages.kate
     kdePackages.kolourpaint
@@ -32,7 +34,6 @@
     vlc
     libreoffice
     headsetcontrol
-    mc
     radmin-vpn-linux
     inputs.hiddify.packages.${system}.default
   ];
